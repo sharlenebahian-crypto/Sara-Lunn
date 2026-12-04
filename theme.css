@@ -1,0 +1,562 @@
+@import url("./artist-scroll.css");
+@import url("./ancient.css");
+@import url("./spiderlily.css");
+/* THREE-ICON NAV SWITCH */
+.studio-theme-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid rgb(255 255 255 / 72%);
+    border-radius: 999px;
+    background: rgb(40 20 45 / 28%);
+    vertical-align: middle;
+}
+
+.studio-theme-switch button {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: white;
+    font: 22px/1 Georgia, serif;
+    cursor: pointer;
+}
+
+.studio-theme-switch button:hover {
+    background: rgb(255 255 255 / 18%);
+}
+
+.studio-theme-switch button[aria-pressed="true"] {
+    background: #fff1e4;
+    color: #48283e;
+    box-shadow: 0 1px 5px rgb(40 18 35 / 35%);
+}
+
+.studio-theme-switch button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+}
+
+.studio-theme-switch img {
+    display: block;
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+}
+
+.studio-theme-switch button[aria-pressed="true"] img {
+    filter: brightness(0);
+}
+
+/* Give the three icons room beside HOME and ILLUSTRATION. */
+@media (min-width: 901px) {
+    .nav-left:has(.studio-theme-switch) {
+        gap: clamp(12px, 2vw, 36px);
+    }
+}
+
+/* ANCIENT — parchment, antique gold, brown ink */
+html[data-theme="ancient"] {
+    color-scheme: light;
+    --page-base: #eddbb8;
+    --glow-one: #fff1d3;
+    --glow-two: #c8a671;
+    --glow-three: #deb78d;
+    --panel: #fff2d9;
+    --field: #fff9ed;
+    --tint: #ead3ac;
+    --ink: #39291d;
+    --accent-ink: #704524;
+    --edge: #a57c4f;
+    --nav: #745333;
+    --footer: #624830;
+    --star: #fff5da;
+}
+
+/* DARK — burgundy, plum, warm ivory */
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --page-base: #211017;
+    --glow-one: #582738;
+    --glow-two: #43253e;
+    --glow-three: #672d40;
+    --panel: #321b26;
+    --field: #25151d;
+    --tint: #4b2938;
+    --ink: #fff2e8;
+    --accent-ink: #f2b6c6;
+    --edge: #95657a;
+    --nav: #693347;
+    --footer: #482432;
+    --star: #bf91a5;
+}
+
+/* Connect both palettes to your existing Sara Lunn classes. */
+html:is([data-theme="ancient"], [data-theme="dark"]) {
+    --bg-pink: var(--page-base);
+    --accent-purple: var(--nav);
+    --accent-purple-dark: var(--footer);
+    --contact-lavender: var(--footer);
+    --text-dark: var(--ink);
+}
+
+html:is([data-theme="ancient"], [data-theme="dark"]) body {
+    background: var(--page-base);
+    color: var(--ink);
+}
+
+html:is([data-theme="ancient"], [data-theme="dark"]) body::before {
+    background:
+        radial-gradient(ellipse at 18% 22%, var(--glow-one), transparent 45%),
+        radial-gradient(ellipse at 82% 20%, var(--glow-two), transparent 48%),
+        radial-gradient(ellipse at 70% 80%, var(--glow-three), transparent 50%),
+        var(--page-base);
+}
+
+html:is([data-theme="ancient"], [data-theme="dark"]) body::after {
+    background-image:
+        radial-gradient(circle, var(--star) 1px, transparent 2px),
+        radial-gradient(circle, var(--star) 1.5px, transparent 2.5px);
+}
+
+html:is([data-theme="ancient"], [data-theme="dark"]) :is(
+    .artist-story, .gallery-banner, .commission-page,
+    .about-section .artist-name, .about-section .artist-desc,
+    .section-heading, .service-text h3, .service-text p,
+    .contact-heading, .form-group label,
+    .artists-heading h1, .artist-copy h2, .artist-copy p
+) {
+    color: var(--ink);
+}
+
+html:is([data-theme="ancient"], [data-theme="dark"]) :is(
+    .artists-heading a, .gallery-back, .artists-heading h1 em,
+    .artist-copy h2 em, .artist-copy .artist-byline
+) {
+    color: var(--accent-ink);
+}
+
+html:is([data-theme="ancient"], [data-theme="dark"]) :is(
+    .commission-card, #requestDialog, #projectModal, .modal-copy, .email-panel
+) {
+    background: var(--panel);
+    border-color: var(--edge);
+    color: var(--ink);
+}
+
+html:is([data-theme="ancient"], [data-theme="dark"]) :is(
+    .request-summary, .commission-facts span
+) {
+    background: var(--tint);
+    color: var(--ink);
+}
+
+html:is([data-theme="ancient"], [data-theme="dark"]) :is(
+    #serviceSearch, #requestForm textarea,
+    #requestForm input:not([type="checkbox"]),
+    #emailForm input, #contactForm input, #contactForm textarea
+) {
+    background: var(--field);
+    border-color: var(--edge);
+    color: var(--ink);
+}
+/* =========================================================
+   SARA LUNN — ANCIENT THEME
+   Paste at the END of theme.css
+   ========================================================= */
+
+/* 1. Parchment, ink, and a reusable torn edge */
+html[data-theme="ancient"] {
+    --paper: #f4e5cc;
+    --paper-shade: #e7d2b1;
+    --paper-light: #fff4df;
+    --old-ink: #302116;
+    --antique-gold: #bc9354;
+    --dark-leather: #271c17;
+
+    /* An uneven paper silhouette. It repeats at its natural size
+       so the tear stays fine on both phones and wide screens. */
+    --paper-tear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24'%3E%3Cpath fill='black' d='M0 12L5 11 8 13 13 10 17 11 21 7 26 8 29 5 33 7 36 6 40 10 45 9 49 12 55 10 59 13 64 11 69 15 75 14 79 18 82 16 87 17 92 13 97 14 102 11 108 12 113 8 117 10 121 7 127 8 132 5 137 7 141 6 147 10 151 9 156 13 162 11 167 14 171 12 176 15 182 13 187 17 192 15 197 16 202 12 207 13 211 10 215 11 219 8 224 10 229 9 234 13 240 12V24H0Z'/%3E%3C/svg%3E");
+
+    --paper-texture:
+        radial-gradient(ellipse at 8% 18%, #bc935421, transparent 38%),
+        radial-gradient(ellipse at 92% 72%, #946d4820, transparent 35%),
+        repeating-linear-gradient(
+            8deg,
+            transparent 0 3px,
+            rgb(106 76 40 / 3%) 3px 4px,
+            transparent 4px 7px
+        );
+
+    /* Connect to the variables in your existing theme.css. */
+    --page-base: var(--paper);
+    --panel: var(--paper-light);
+    --field: #fff8e9;
+    --tint: var(--paper-shade);
+    --ink: var(--old-ink);
+    --accent-ink: #74471f;
+    --edge: #a18157;
+    --nav: var(--dark-leather);
+    --footer: var(--dark-leather);
+}
+
+/* 2. Give every page a paper surface.
+   Your current pink glow and stars are on these two layers. */
+html[data-theme="ancient"] body {
+    background-color: var(--paper);
+    background-image: var(--paper-texture);
+    color: var(--old-ink);
+}
+
+html[data-theme="ancient"] body::before,
+html[data-theme="ancient"] body::after {
+    content: none;
+}
+
+/* 3. Dark navigation with thin antique-gold rules */
+html[data-theme="ancient"] .navbar,
+html[data-theme="ancient"] .saralunn-footer {
+    background: var(--dark-leather);
+    color: var(--paper-light);
+}
+
+html[data-theme="ancient"] .nav-inner-frame {
+    border-color: #ac8956;
+}
+
+html[data-theme="ancient"] :is(.top-white-rule, .bottom-white-rule) {
+    background: var(--antique-gold);
+}
+
+html[data-theme="ancient"] .nav-group a {
+    color: var(--paper-light);
+}
+
+html[data-theme="ancient"] .brand-emblem {
+    border-color: #997546;
+}
+
+/* 4. Keep your homepage artwork visible under a warm ink wash */
+html[data-theme="ancient"] .hero-showcase {
+    position: relative;
+    isolation: isolate;
+    background: var(--dark-leather);
+}
+
+html[data-theme="ancient"] .hero-artwork {
+    filter: sepia(.32) saturate(.78) brightness(.72);
+}
+
+html[data-theme="ancient"] .hero-overlay-content {
+    color: var(--paper-light);
+}
+
+html[data-theme="ancient"] :is(
+    .hero-main-title, .hero-kicker, .hero-artists-line, .hero-summary
+) {
+    color: var(--paper-light);
+    text-shadow: 0 2px 12px #20140d;
+}
+
+/* 5. Overlapping sheets on the homepage */
+html[data-theme="ancient"] :is(
+    .about-section, .services-section, .illustration-section, .contact-section
+) {
+    position: relative;
+    background-color: var(--sheet-color, var(--paper));
+    background-image: var(--paper-texture);
+}
+
+html[data-theme="ancient"] .about-section,
+html[data-theme="ancient"] .illustration-section {
+    --sheet-color: var(--paper);
+}
+
+html[data-theme="ancient"] .services-section,
+html[data-theme="ancient"] .contact-section {
+    --sheet-color: var(--paper-shade);
+}
+
+/* 6. The torn-paper effect itself.
+   The tear is a decorative strip, so artwork, links, and
+   hover effects inside each section remain clickable. */
+html[data-theme="ancient"] :is(
+    .about-section, .services-section, .illustration-section,
+    .contact-section, .saralunn-footer
+)::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: auto 0 calc(100% - 1px);
+    height: 24px;
+    background: var(--sheet-color, var(--paper));
+    -webkit-mask: var(--paper-tear) left bottom / 240px 24px repeat-x;
+    mask: var(--paper-tear) left bottom / 240px 24px repeat-x;
+    pointer-events: none;
+}
+
+/* Draw the paper directly over the bottom of the hero as well. */
+html[data-theme="ancient"] .hero-showcase::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: auto 0 -1px;
+    height: 24px;
+    background: var(--paper);
+    -webkit-mask: var(--paper-tear) left bottom / 240px 24px repeat-x;
+    mask: var(--paper-tear) left bottom / 240px 24px repeat-x;
+    pointer-events: none;
+}
+
+/* Every page with your studio footer gets a torn dark edge. */
+html[data-theme="ancient"] .saralunn-footer {
+    position: relative;
+    --sheet-color: var(--dark-leather);
+}
+
+html[data-theme="ancient"] .footer-bottom-line {
+    background: #a48251;
+}
+
+/* 7. Carry the printed-paper look into the other pages */
+html[data-theme="ancient"] :is(
+    .artists-heading h1, .artist-copy h2, .section-heading,
+    .gallery-banner h1, .commission-page h1, #accountTitle
+) {
+    font-family: 'Cinzel', Georgia, serif;
+    color: var(--old-ink);
+}
+
+html[data-theme="ancient"] :is(
+    .artists-heading h1 em, .artist-copy h2 em, .artist-byline
+) {
+    color: #795127;
+}
+
+html[data-theme="ancient"] :is(.gallery-card, .train-card, .artist-arch) {
+    border: 3px solid var(--paper-light);
+    box-shadow: 0 6px 16px rgb(61 39 18 / 24%);
+}
+
+html[data-theme="ancient"] .art-title {
+    background: rgb(45 31 21 / 90%);
+    color: var(--paper-light);
+}
+
+html[data-theme="ancient"] :is(
+    .commission-card, #projectModal, .modal-copy, #requestDialog, .email-panel
+) {
+    background-color: var(--paper-light);
+    background-image: var(--paper-texture);
+    color: var(--old-ink);
+    border-color: #b69668;
+}
+
+html[data-theme="ancient"] :is(.commission-card, #projectModal, #requestDialog) {
+    border-radius: 6px;
+    box-shadow: 0 8px 24px rgb(61 39 18 / 16%);
+}
+/* Add to the end of theme.css. Keep ancient-paper-assets beside theme.css. */
+html[data-theme="ancient"] {
+    --paper: #dcc5a1;
+    --paper-light: #edddc1;
+    --paper-shade: #c3a37a;
+    --old-ink: #30241a;
+    --dark-leather: #38291e;
+    --paper-texture: url("ancient-paper-assets/crumpled-paper.webp");
+    --background : url("ancient-paper-assets/crumpled-paper.webp");
+    --paper-width: clamp(640px, 85vw, 1180px);
+    --tear-width: clamp(650px, 80vw, 1100px);
+    --tear-height: clamp(44px, 5.4vw, 72px);
+    --sheet-color: var(--paper);
+    --paper-wash: rgb(234 219 193 / 61%);
+}
+
+html[data-theme="ancient"] body,
+html[data-theme="ancient"] :is(.about-section, .services-section, .illustration-section,
+    .contact-section, .artist-story, .gallery-collection, .commission-page, .account-layout) {
+    background-color: var(--sheet-color);
+    background-image: linear-gradient(var(--paper-wash), var(--paper-wash)), var(--paper-texture);
+    background-position: left top;
+    background-size: auto, var(--paper-width) auto;
+    background-repeat: repeat;
+    color: var(--old-ink);
+}
+
+html[data-theme="ancient"] body::before,
+html[data-theme="ancient"] body::after,
+html[data-theme="ancient"] .hero-showcase::after {
+    content: none;
+}
+
+html[data-theme="ancient"] :is(.services-section, .contact-section) {
+    --paper-wash: rgb(192 164 132 / 53%);
+}
+
+html[data-theme="ancient"] .saralunn-footer {
+    --sheet-color: var(--dark-leather);
+    --paper-wash: rgb(48 34 25 / 93%);
+    color: #fbefdb;
+    background: linear-gradient(var(--paper-wash), var(--paper-wash)), var(--paper-texture) left top / var(--paper-width) auto repeat;
+}
+
+/* The two layers sit above each new sheet. Neither layer intercepts clicks. */
+html[data-theme="ancient"] :is(.about-section, .services-section, .illustration-section,
+    .contact-section, .saralunn-footer) {
+    position: relative;
+}
+
+html[data-theme="ancient"] :is(.about-section, .services-section, .illustration-section,
+    .contact-section, .saralunn-footer)::before,
+html[data-theme="ancient"] :is(.about-section, .services-section, .illustration-section,
+    .contact-section, .saralunn-footer)::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 calc(100% - 1px);
+    width: auto;
+    height: var(--tear-height);
+    pointer-events: none;
+    border: 0;
+    transform: none;
+}
+
+html[data-theme="ancient"] :is(.about-section, .services-section, .illustration-section,
+    .contact-section, .saralunn-footer)::before {
+    z-index: 2;
+    background-color: var(--sheet-color);
+    background-image: linear-gradient(var(--paper-wash), var(--paper-wash)), var(--paper-texture);
+    background-size: auto, var(--paper-width) auto;
+    background-position: left top, left calc(var(--tear-height) - 1px);
+    background-repeat: repeat;
+    -webkit-mask: url("ancient-paper-assets/tear-mask.png") left bottom / var(--tear-width) 100% repeat-x;
+    mask: url("ancient-paper-assets/tear-mask.png") left bottom / var(--tear-width) 100% repeat-x;
+}
+
+html[data-theme="ancient"] :is(.about-section, .services-section, .illustration-section,
+    .contact-section, .saralunn-footer)::after {
+    z-index: 3;
+    background: url("ancient-paper-assets/tear-fibers.png") left bottom / var(--tear-width) 100% repeat-x;
+    -webkit-mask: none;
+    mask: none;
+}
+/* Paste this file at the end of the shared theme.css. */
+:root {
+    --contact-max-width: 660px; /* Maximum outside width, including the border. */
+    --contact-padding: clamp(18px, 3vw, 32px);
+    --contact-paper: #fff3f7;
+    --contact-stroke: #8b678c;
+    --contact-shadow: 0 8px 24px rgb(62 35 61 / 18%);
+    --contact-placeholder: #685461;
+}
+html:root[data-theme="ancient"] {
+    --contact-paper: #f3ead4;
+    --contact-stroke: #906b43;
+    --contact-shadow: 0 8px 24px rgb(63 43 22 / 22%);
+    --contact-placeholder: #6b5945;
+}
+html:root[data-theme="dark"] {
+    --contact-paper: #1c1518;
+    --contact-stroke: #945d66;
+    --contact-shadow: 0 10px 28px rgb(0 0 0 / 62%);
+    --contact-placeholder: #bcaeb3;
+}
+
+/* Contact panel, individual fields, and space below Submit. */
+#contactForm.contact-form {
+    box-sizing: border-box;
+    width: calc(100% - 32px);
+    max-width: var(--contact-max-width);
+    margin: 0 auto;
+    padding: var(--contact-padding);
+    border: 1px solid var(--contact-stroke);
+    border-radius: 8px;
+    background: var(--contact-paper);
+    box-shadow: var(--contact-shadow);
+}
+html:root .contact-section {
+    padding-bottom: clamp(48px, 6vw, 80px);
+}
+#contactForm .input-frame {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+html:root #contactForm .input-frame :is(input, textarea) {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 11px 14px;
+    border: 1px solid var(--contact-stroke);
+    border-radius: 4px;
+    background: var(--field, #fffafd);
+    color: var(--ink, #342536);
+    font-size: 1rem;
+    line-height: 1.5;
+}
+#contactForm .input-frame textarea { min-height: 8rem; resize: vertical; }
+#contactForm :is(input, textarea)::placeholder { color: var(--contact-placeholder); opacity: 1; }
+html:root #contactForm .input-frame :is(input, textarea):focus-visible {
+    outline: 2px solid var(--contact-stroke);
+    outline-offset: 2px;
+}
+
+/* Tree, then drifting leaves, then normal page content. */
+html:root[data-theme="ancient"] body { isolation: isolate; }
+html:root[data-theme="ancient"] body::before { z-index: -2; }
+html:root[data-theme="ancient"] body::after { z-index: -1; pointer-events: none; }
+
+/* Outline the individual boxes. Keep the galleries' gutters open to the forest. */
+html:root[data-theme="ancient"] :is(.gallery-collection, .commission-page) {
+    background: transparent;
+}
+html:root[data-theme="ancient"] :is(.artist-story, .commission-card, .gallery-card) {
+    box-sizing: border-box;
+    min-width: 0;
+    border: 1px solid var(--contact-stroke);
+    border-radius: 8px;
+    box-shadow: var(--contact-shadow);
+}
+html:root[data-theme="ancient"] :is(.artist-story, .commission-card) {
+    background: var(--contact-paper);
+}
+html:root[data-theme="ancient"] .artist-story {
+    width: min(1160px, calc(100% - 32px));
+    margin-inline: auto;
+    padding: clamp(18px, 3.5vw, 48px);
+}
+html:root[data-theme="ancient"] .artist-profile > *,
+html:root[data-theme="ancient"] .commission-card > * { min-width: 0; }
+html:root[data-theme="ancient"] .commission-card {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: clamp(16px, 2.5vw, 32px);
+    overflow-wrap: anywhere;
+}
+/* Ancient theme — parchment frame around the homepage artwork */
+html:root[data-theme="ancient"] .hero-showcase {
+    --scroll-roll: clamp(28px, 4vw, 58px);
+    --scroll-side: clamp(10px, 2vw, 28px);
+
+    padding: 0;
+    background: transparent;
+    border: solid transparent;
+    border-width: var(--scroll-roll) var(--scroll-side);
+
+    border-image-source: url("./artist-scroll/parchment.webp");
+    border-image-slice: 174 65 146;
+    border-image-repeat: stretch;
+}
+
+/* Warm brown hairline just inside the artwork */
+html:root[data-theme="ancient"] .hero-showcase .inner-frame-border {
+    border-color: rgb(181 147 92 / 75%);
+}

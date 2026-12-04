@@ -1,0 +1,609 @@
+:root {
+    --bg-pink: #FFB8B8;
+    --accent-purple: #9C81C6;
+    --accent-purple-dark: #7d62a8;
+    --contact-lavender: #8470a6;
+    --pure-white: #ffffff;
+    --text-dark: #2c2433;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-pink);
+    color: var(--text-dark);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    transition: opacity 0.3s ease;
+    min-height: 100vh;
+    position: relative;
+    isolation: isolate;
+    background: #ffc1cc;
+}
+
+/* Keep the background continuous between sections */
+.about-section,
+.services-section,
+.illustration-section,
+.contact-section {
+    background: transparent;
+}
+
+/* Decorative layers stay behind the page and ignore clicks */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    pointer-events: none;
+}
+
+/* Drifting peach, rose, and lavender glows */
+body::before {
+    inset: -12%;
+    z-index: -2;
+    background:
+        radial-gradient(ellipse at 18% 22%, #fff0d6 0%, transparent 38%),
+        radial-gradient(ellipse at 82% 20%, #c8a3f1 0%, transparent 40%),
+        radial-gradient(ellipse at 70% 80%, #ffa2bc 0%, transparent 45%),
+        radial-gradient(ellipse at 25% 78%, #e4bbf8 0%, transparent 41%),
+        linear-gradient(135deg, #ffb5c5, #f9d0e1 52%, #e9d0fa);
+    animation: studio-glow-drift 20s ease-in-out infinite alternate;
+}
+
+/* Two staggered layers of tiny lights */
+body::after {
+    inset: 0;
+    z-index: -1;
+    background-image:
+        radial-gradient(circle, #fff9f6 1px, transparent 2px),
+        radial-gradient(circle, #fff9f6 1.5px, transparent 2.5px);
+    background-size: 57px 57px, 103px 103px;
+    background-position: 7px 18px, 32px 44px;
+    opacity: 0.45;
+    animation: studio-starlight 8s ease-in-out infinite alternate;
+}
+
+@keyframes studio-glow-drift {
+    from {
+        transform: translate(-6%, -4%) rotate(-4deg) scale(1.06);
+    }
+    to {
+        transform: translate(6%, 4%) rotate(4deg) scale(1.12);
+    }
+}
+
+@keyframes studio-starlight {
+    from { opacity: 0.32; }
+    to   { opacity: 0.68; }
+}
+
+/* Plum text stays readable over the lighter background */
+.about-section :is(.section-heading, .artist-name, .artist-desc),
+.services-section :is(.section-heading, .service-text h3, .service-text p),
+.illustration-section .section-heading,
+.contact-section :is(.contact-heading, .form-group label) {
+    color: #40224f;
+    text-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after {
+        animation: none;
+    }
+}
+
+body.page-leaving {
+    opacity: 0.35;
+}
+/* =========================================
+   HEADER & NAVIGATION
+   ========================================= */
+.site-header {
+    width: 100%;
+    padding-top: 14px;
+    position: relative;
+    z-index: 100;
+}
+
+.top-white-rule,
+.bottom-white-rule {
+    width: 100%;
+    height: 3px;
+    background-color: var(--pure-white);
+}
+
+.top-white-rule { margin-bottom: 6px; }
+.bottom-white-rule { margin-top: 6px; }
+
+.navbar {
+    background-color: var(--accent-purple);
+    width: 100%;
+    padding: 8px 24px;
+    position: relative;
+}
+
+.nav-inner-frame {
+    max-width: 1280px;
+    margin: 0 auto;
+    border: 2px solid var(--pure-white);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 40px;
+    position: relative;
+    min-height: 58px;
+}
+
+.nav-group {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 48px;
+    width: 40%;
+}
+
+.nav-left { justify-content: flex-start; }
+.nav-right { justify-content: flex-end; }
+
+.nav-group a {
+    color: var(--pure-white);
+    text-decoration: none;
+    font-family: 'Cinzel', 'Lora', serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 1.5px;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    display: inline-block;
+}
+
+.nav-group a:hover {
+    opacity: 0.82;
+    transform: translateY(-2px);
+}
+
+.brand-emblem {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 124px;
+    height: 124px;
+    background-color: var(--pure-white);
+    border: 4px solid var(--accent-purple);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 110;
+    box-shadow: 0 6px 18px rgba(44, 36, 51, 0.14);
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.brand-emblem:hover {
+    transform: translate(-50%, -50%) scale(1.04);
+}
+
+.brand-emblem img {
+    width: 78%;
+    height: 78%;
+    object-fit: contain;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: 2px solid var(--pure-white);
+    color: var(--pure-white);
+    font-size: 1.5rem;
+    padding: 2px 10px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.artist-profile {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: clamp(36px, 7vw, 100px);
+    padding: clamp(48px, 7vw, 96px) 0;
+}
+
+.artist-profile + .artist-profile {
+    border-top: 1px solid rgb(86 45 99 / 32%);
+}
+
+.artist-copy h2 {
+    margin: 0 0 20px;
+    color: #40224f;
+    font: 400 clamp(3rem, 5.8vw, 5.8rem)/1.02 'Lora', Georgia, serif;
+    letter-spacing: -0.055em;
+}
+
+.artist-copy h2 em {
+    display: block;
+    color: #73416b;
+}
+
+.artist-copy p {
+    max-width: 49ch;
+    margin: 16px 0 0;
+    color: #483047;
+    font: 400 1rem/1.8 'Poppins', sans-serif;
+}
+
+.artist-copy .artist-byline {
+    margin: 0 0 24px;
+    font: 600 1.1rem/1.55 'Lora', Georgia, serif;
+    color: #58365e;
+}
+
+.artist-portrait {
+    width: min(94%, 460px);
+    justify-self: center;
+}
+
+.artist-arch {
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    isolation: isolate;
+    aspect-ratio: 9 / 10;
+    border-radius: 50% 50% 4px 4px;
+    background: linear-gradient(145deg, #dfaabd, #a27da9 65%, #75567f);
+    outline: 1px solid #946f99;
+    outline-offset: 7px;
+    box-shadow: 0 22px 38px -22px rgb(67 30 78 / 55%);
+}
+
+.artist-arch span {
+    color: #fff1eb;
+    font: italic 5rem 'Lora', Georgia, serif;
+}
+
+.artist-arch img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+}
+
+.artist-profile--lyka .artist-copy {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.artist-profile--lyka .artist-portrait {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.artist-profile--lyka .artist-arch {
+    background: linear-gradient(145deg, #e4cadf, #ac8ec1 65%, #79628e);
+}
+/* PAGE TITLE — sits above both profiles */
+.artist-story {
+    display: block;
+    width: min(1120px, calc(100% - 48px));
+    margin: clamp(60px, 7vw, 100px) auto 72px;
+    color: #40224f;
+}
+
+.artists-heading {
+    padding-bottom: clamp(22px, 3vw, 36px);
+    border-bottom: 1px solid rgb(83 45 86 / 32%);
+}
+
+.artists-heading a {
+    color: #63415e;
+    font: 500 .9rem 'Poppins', sans-serif;
+    text-underline-offset: 4px;
+}
+
+.artists-heading h1 {
+    margin: 18px 0 10px;
+    font: 400 clamp(2.8rem, 5.8vw, 5.2rem)/1.05 'Lora', Georgia, serif;
+    letter-spacing: -.055em;
+}
+
+.artists-heading h1 em,
+.artist-copy h2 em {
+    color: #804567;
+    font-weight: 400;
+}
+
+.artists-heading > p {
+    max-width: 60ch;
+    font: 400 1rem/1.7 'Poppins', sans-serif;
+}
+
+/* EACH ARTIST — one full row */
+.artist-profile {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+    grid-template-areas: "copy portrait";
+    align-items: center;
+    gap: clamp(36px, 6vw, 88px);
+    padding-block: clamp(46px, 6vw, 80px);
+}
+
+.artist-profile + .artist-profile {
+    border-top: 1px solid rgb(83 45 86 / 32%);
+}
+
+.artist-profile--lyka {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+    grid-template-areas: "portrait copy";
+}
+
+.artist-copy {
+    grid-area: copy;
+    min-width: 0;
+}
+
+.artist-copy h2 {
+    margin: 0 0 10px;
+    font: 400 clamp(2.5rem, 4.6vw, 4.4rem)/1.08 'Lora', Georgia, serif;
+    letter-spacing: -.05em;
+}
+
+.artist-copy .artist-byline {
+    margin: 0 0 24px;
+    color: #673d61;
+    font: 600 1.03rem/1.5 'Lora', Georgia, serif;
+}
+
+.artist-copy p {
+    max-width: 52ch;
+    margin: 14px 0 0;
+    color: #403041;
+    font: 400 clamp(.98rem, 1.1vw, 1.06rem)/1.8 'Poppins', sans-serif;
+}
+
+/* PORTRAIT — artwork and initials show until you add a photo */
+.artist-portrait {
+    grid-area: portrait;
+    width: min(100%, 390px);
+    justify-self: center;
+    padding: 8px;
+}
+
+.artist-arch {
+    --artist-art: url("pic1.png");
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    aspect-ratio: 4 / 4.7;
+    border-radius: 50% 50% 5px 5px;
+    outline: 1px solid #936783;
+    outline-offset: 6px;
+    background-color: #86657f;
+    background-image:
+        linear-gradient(155deg, rgb(61 28 59 / 15%), rgb(48 24 55 / 60%)),
+        var(--artist-art);
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 18px 30px -21px #482542;
+}
+
+.artist-profile--lyka .artist-arch {
+    --artist-art: url("bg.png");
+}
+
+.artist-arch span {
+    color: #fff5ed;
+    font: italic clamp(3.5rem, 6vw, 6rem)/1 'Lora', Georgia, serif;
+    text-shadow: 0 2px 14px rgb(42 21 40 / 55%);
+}
+
+.artist-arch img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+}
+
+.artist-arch img[hidden] {
+    display: none;
+}
+
+
+/* The scroll movement and entrance use different elements
+   so they can play together. */
+@media (prefers-reduced-motion: no-preference) {
+    .artist-copy {
+        transform: translateY(var(--artist-scroll-y, 0px));
+    }
+
+    .artist-profile.is-visible .artist-copy > * {
+        animation: artist-rise .65s ease-out backwards;
+    }
+
+    .artist-profile.is-visible .artist-byline {
+        animation-delay: .07s;
+    }
+
+    .artist-profile.is-visible .artist-portrait {
+        animation: portrait-arrive .8s cubic-bezier(.2, .8, .2, 1) backwards;
+    }
+
+    @keyframes artist-rise {
+        from { opacity: 0; transform: translateY(18px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes portrait-arrive {
+        from { opacity: 0; transform: translateY(14px) scale(.94); }
+        to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+}
+
+
+/* Hover over either portrait to lift it off the page. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .artist-arch {
+        transition: transform .35s cubic-bezier(.2, .8, .2, 1.15),
+                    box-shadow .35s ease;
+    }
+
+    .artist-portrait:hover .artist-arch {
+        transform: translateY(-7px) rotate(-1deg) scale(1.035);
+        box-shadow: 0 28px 38px -18px rgb(72 37 66 / 52%);
+    }
+
+    .artist-profile--lyka .artist-portrait:hover .artist-arch {
+        transform: translateY(-7px) rotate(1deg) scale(1.035);
+    }
+}
+
+@media (max-width: 700px) {
+    .artist-story {
+        width: calc(100% - 40px);
+        margin-top: 58px;
+    }
+
+    .artist-profile,
+    .artist-profile--lyka {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "copy" "portrait";
+        gap: 28px;
+    }
+
+    .artist-portrait {
+        width: min(86%, 330px);
+    }
+}
+.saralunn-footer {
+    position: relative;
+    width: 100%;
+    padding: 20px 20px 28px;
+    background-color: var(--contact-lavender, #8470a6);
+    color: white;
+    text-align: center;
+}
+
+.saralunn-footer .social-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-bottom: 14px;
+}
+
+.saralunn-footer .studio-social {
+    display: inline-grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid #fff9;
+    border-radius: 50%;
+    background: #503865;
+    color: white;
+    text-decoration: none;
+}
+
+.saralunn-footer span.studio-social {
+    opacity: 0.75;
+}
+
+.saralunn-footer a.studio-social:hover {
+    background: #ffdddd;
+    color: #432a59;
+}
+
+.saralunn-footer .copyright-text {
+    font: 1rem 'Lora', Georgia, serif;
+    letter-spacing: 0.8px;
+}
+
+.saralunn-footer .footer-bottom-line {
+    max-width: 1240px;
+    height: 1.5px;
+    margin: 14px auto 0;
+    background: rgb(255 255 255 / 70%);
+}
+
+.saralunn-footer .footer-diamond {
+    position: absolute;
+    top: -14px;
+    color: #e6e6e6;
+    font-size: 1.35rem;
+}
+
+.saralunn-footer .left-diamond  { left: 42px; }
+.saralunn-footer .right-diamond { right: 42px; }
+
+/* The outer portrait keeps its entrance; the inner arch handles hover. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .artist-arch {
+        transform-origin: center 70%;
+        transition:
+            transform 380ms cubic-bezier(.2, .85, .25, 1.15),
+            box-shadow 380ms ease,
+            outline-color 380ms ease;
+    }
+
+    .artist-portrait:hover .artist-arch {
+        transform: translateY(-8px) scale(1.045);
+        outline-color: #80568d;
+        box-shadow:
+            0 28px 36px -18px rgb(68 30 82 / 50%),
+            0 0 24px rgb(255 232 248 / 70%);
+    }
+}
+
+@media (max-width: 700px) {
+    .artist-story {
+        width: calc(100% - 40px);
+    }
+
+    .artist-story .artist-profile {
+        row-gap: 36px;
+    }
+}
+.studio-cursor {
+    display: none;
+    pointer-events: none;
+}
+
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .studio-cursor.visible {
+        display: grid;
+        place-items: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        margin: 6px;
+        width: 26px;
+        height: 26px;
+        box-sizing: border-box;
+        border: 1px solid #754b9e;
+        border-radius: 50%;
+        background: #ffdbdf;
+        color: #56346c;
+        box-shadow: 0 0 12px #ffe4efbb;
+        font: 16px/1 Georgia, serif;
+        z-index: 140;
+    }
+
+    .studio-cursor.over-control {
+        background: #56346c;
+        color: white;
+    }
+}

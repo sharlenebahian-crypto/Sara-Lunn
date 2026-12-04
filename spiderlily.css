@@ -1,0 +1,123 @@
+/* Shared Sara Lunn Dark theme. The extra :root gives these overrides priority
+   when this sheet is imported at the beginning of the existing theme.css. */
+html:root[data-theme="dark"] {
+    color-scheme: dark;
+    --page-base: #070607;
+    --glow-one: #25090c;
+    --glow-two: #14080a;
+    --glow-three: #320c11;
+    --panel: #191214;
+    --field: #100d0e;
+    --tint: #36171c;
+    --ink: #f0eeeb;
+    --accent-ink: #ffa79e;
+    --edge: #9a6266;
+    --nav: #150f11;
+    --footer: #100c0e;
+    --star: #d2e3e4;
+    --scarlet: #d82e39;
+    --bg-pink: var(--page-base);
+    --accent-purple: #9f2631;
+    --accent-purple-dark: #761a22;
+    --contact-lavender: var(--footer);
+    --pure-white: var(--ink);
+    --text-dark: var(--ink);
+    background: var(--page-base);
+}
+
+html:root[data-theme="dark"] body {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    color: var(--ink);
+    background: radial-gradient(ellipse at 78% 0%, #26090d, transparent 40rem), var(--page-base);
+}
+
+/* These two decorative layers use the existing body's pseudo-elements.
+   The body creates their stacking context so they sit under its content. */
+html:root[data-theme="dark"] body::before,
+html:root[data-theme="dark"] body::after {
+    content: "";
+    display: block;
+    position: fixed;
+    pointer-events: none;
+    margin: 0;
+    border: 0;
+    transform: none;
+    animation: none;
+}
+
+html:root[data-theme="dark"] body::before {
+    z-index: -2;
+    inset: auto 0 0 auto;
+    width: clamp(170px, 28vw, 410px);
+    height: min(65vh, 480px);
+    background: url("red-lily.webp") center bottom / 100% auto no-repeat;
+    mix-blend-mode: screen;
+    opacity: .62;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, black 20%);
+    mask-image: linear-gradient(to bottom, transparent, black 20%);
+}
+
+html:root[data-theme="dark"] body::after {
+    z-index: -1;
+    inset: 0;
+    opacity: .82;
+    background-color: transparent;
+    background-image: url("petals-near.svg"), url("petals-far.svg");
+    background-repeat: repeat;
+    background-size: 520px 560px, 430px 460px;
+    background-position: 0 0, 80px -80px;
+    animation: sara-lily-fall 25s linear infinite;
+}
+
+/* Both layers finish on an exact tile boundary for a continuous loop. */
+@keyframes sara-lily-fall {
+    0%   { background-position: 0 0, 80px -80px; }
+    25%  { background-position: 18px 280px, 72px 35px; }
+    50%  { background-position: -6px 560px, 86px 150px; }
+    75%  { background-position: -16px 840px, 92px 265px; }
+    100% { background-position: 0 1120px, 80px 380px; }
+}
+
+html:root[data-theme="dark"] :is(.about-section, .services-section, .illustration-section,
+    .contact-section, .artist-story, .gallery-collection, .commission-page, .account-layout) {
+    background: transparent;
+    color: var(--ink);
+}
+
+html:root[data-theme="dark"] .navbar { background: var(--nav); }
+html:root[data-theme="dark"] .saralunn-footer { background: var(--footer); color: var(--ink); }
+html:root[data-theme="dark"] :is(.top-white-rule, .bottom-white-rule) { background: var(--scarlet); }
+html:root[data-theme="dark"] .nav-inner-frame { border-color: #783139; }
+html:root[data-theme="dark"] .nav-group a { color: var(--ink); }
+html:root[data-theme="dark"] .nav-group a:hover { color: var(--accent-ink); }
+
+html:root[data-theme="dark"] :is(.artist-copy, .artists-heading, .artist-intro-box, .service-text,
+    .about-section, .services-section, .illustration-section, .contact-section)
+    :is(h1, h2, h3, h4, p, label, .section-heading, .artist-name, .artist-desc) {
+    color: var(--ink);
+    text-shadow: none;
+}
+
+html:root[data-theme="dark"] .artist-copy :is(h2 em, .artist-byline),
+html:root[data-theme="dark"] .artists-heading :is(a, em) { color: var(--accent-ink); }
+html:root[data-theme="dark"] :is(dialog, .commission-card, .contact-form, .account-card) {
+    background-color: var(--panel);
+    color: var(--ink);
+    border-color: var(--edge);
+}
+html:root[data-theme="dark"] :is(input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]), select, textarea) {
+    background-color: var(--field);
+    color: var(--ink);
+    border-color: var(--edge);
+}
+html:root[data-theme="dark"] :focus-visible { outline: 2px solid var(--star); outline-offset: 3px; }
+
+@media (max-width: 650px) {
+    html:root[data-theme="dark"] body::before { opacity: .40; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html:root[data-theme="dark"] body::after { animation: none; }
+}

@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SARA LUNN | Creative Studio & Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Lora:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/png" href="sl-logo.png">
+    
+    <link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+</head>
+<body id="top">
+    <div class="studio-loader" aria-hidden="true"><img src="sl-logo.png" alt=""><span>SARA LUNN</span></div>
+    <span class="studio-cursor" aria-hidden="true">✦</span>
+
+    <!-- Top Navigation Bar -->
+    <header class="site-header">
+        <div class="top-white-rule"></div>
+        <nav class="navbar" aria-label="Main navigation">
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-controls="navLeft navRight" aria-expanded="false">☰</button>
+
+            <div class="nav-inner-frame">
+                <ul class="nav-group nav-left" id="navLeft">
+                    <li><a href="#home">HOME</a></li>
+                    <li><a href="#illustration">ILLUSTRATION</a></li>
+                </ul>
+
+                <a href="#home" class="brand-emblem" title="SARA LUNN">
+                    <img src="sl-logo.png" alt="Sara Lunn SL Logo">
+                </a>
+
+                <ul class="nav-group nav-right" id="navRight">
+                    <li><a href="#about">ABOUT</a></li>
+                    <li><a href="#services">SERVICES</a></li>
+                    <li><a href="#contact">CONTACT</a></li>
+                    <li><a href="login.html">LOG OUT</a></li>
+                </ul>
+            </div>
+        </nav>
+        <div class="bottom-white-rule"></div>
+    </header>
+
+    <main>
+    <section id="home" class="hero-showcase">
+        <div class="artwork-wrapper" id="artworkWrapper">
+            <!-- Unchanged Background Picture -->
+            <img src="bg.png" alt="Sara Lunn Clocktower Cityscape" class="hero-artwork">
+
+            <!-- Subtle Atmospheric Vignette so Text is Readable Without Hiding Art -->
+            <div class="hero-vignette"></div>
+
+            <!-- Inner White Frame Line -->
+            <div class="inner-frame-border"></div>
+
+            <!-- Editorial Overlay Content Inside the Frame -->
+            <div class="hero-overlay-content">
+                <span class="hero-kicker">WELCOME TO OUR CREATIVE STUDIO</span>
+                <h1 class="hero-main-title">SARA LUNN</h1>
+                <p class="hero-artists-line">SHARLENE BAHIAN • LYKA PEPITO</p>
+                <p class="hero-summary">
+                    Character Design • Sketches & Renders • Custom Commissions
+                </p>
+                <div class="hero-cta-group">
+                    <a href="#illustration" class="solid-btn">VIEW ILLUSTRATIONS</a>
+                    <a href="#about" class="ghost-btn">MEET THE ARTISTS</a>
+                </div>
+            </div>
+
+            <!-- Subtle Interactive Hint Pill -->
+            <div class="interaction-hint">Move cursor to part the mist</div>
+
+            <!-- Misty Clouds Layer (Framing the Edges, Repelling on Cursor) -->
+            <div class="clouds-container" id="cloudsContainer" aria-hidden="true">
+                <div class="cloud-puff mist-deep cloud-left-1" data-speed="1.3" data-dir-x="-1.1" data-dir-y="0.3"></div>
+                <div class="cloud-puff mist-soft cloud-left-2" data-speed="1.1" data-dir-x="-0.9" data-dir-y="0.6"></div>
+                <div class="cloud-puff mist-wisp cloud-left-3" data-speed="1.5" data-dir-x="-1.2" data-dir-y="0.2"></div>
+                <div class="cloud-puff mist-soft cloud-left-4" data-speed="1.2" data-dir-x="-1.0" data-dir-y="-0.2"></div>
+                <div class="cloud-puff mist-deep cloud-left-5" data-speed="1.4" data-dir-x="-1.15" data-dir-y="0.5"></div>
+
+                <div class="cloud-puff mist-deep cloud-right-1" data-speed="1.3" data-dir-x="1.1" data-dir-y="0.3"></div>
+                <div class="cloud-puff mist-soft cloud-right-2" data-speed="1.1" data-dir-x="0.9" data-dir-y="0.6"></div>
+                <div class="cloud-puff mist-wisp cloud-right-3" data-speed="1.5" data-dir-x="1.2" data-dir-y="0.2"></div>
+                <div class="cloud-puff mist-soft cloud-right-4" data-speed="1.2" data-dir-x="1.0" data-dir-y="-0.2"></div>
+                <div class="cloud-puff mist-deep cloud-right-5" data-speed="1.4" data-dir-x="1.15" data-dir-y="0.5"></div>
+
+                <div class="cloud-puff mist-soft cloud-bottom-1" data-speed="1.0" data-dir-x="-0.8" data-dir-y="1.0"></div>
+                <div class="cloud-puff mist-soft cloud-bottom-2" data-speed="1.0" data-dir-x="0.8" data-dir-y="1.0"></div>
+                <div class="cloud-puff mist-deep cloud-bottom-5" data-speed="0.85" data-dir-x="0.0" data-dir-y="1.15"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. About Us / Meet Both Artists Section (Matches Wireframe Layout) -->
+    <section id="about" class="about-section">
+        <div class="double-rule-bar"></div>
+        <h2 class="section-heading">ABOUT US</h2>
+
+       <div class="about-artists-grid">
+    <!-- Artist 1 -->
+    <div class="artist-profile-card">
+        <div class="artist-photo-frame">
+            <img src="shar.png" alt="Sharlene Bahian">
+        </div>
+        <h3 class="artist-name">SHARLENE BAHIAN</h3>
+        <span class="artist-role">Digital Illustrator & Front-End Designer</span>
+    </div>
+
+    <!-- Artist 2 -->
+    <div class="artist-profile-card">
+        <div class="artist-photo-frame">
+            <img src="lyka.png" alt="Lyka Pepito">
+        </div>
+        <h3 class="artist-name">LYKA PEPITO</h3>
+        <span class="artist-role">Visual Concept Artist & Multimedia Creator</span>
+    </div>
+</div>
+
+        <div class="artist-intro-box">
+            <p class="artist-desc">
+               We are <strong>Sharlene Bahian</strong> and <strong>Lyka Pepito</strong>, BSEMC-DAT student artists and
+co-creators behind <strong>SARA LUNN</strong>. Together, we bring original characters and ideas to life through
+expressive sketches, polished renders, and custom digital illustrations crafted with care.
+            </p>
+            <a class="solid-btn" href="the-artists.html">Learn more about us</a>
+        </div>
+        <div class="double-rule-bar"></div>
+    </section>
+
+    <!-- 3. Services Section (2x2 Grid Wireframe) -->
+    <section id="services" class="services-section">
+        <h2 class="section-heading">SERVICES</h2>
+        <div class="double-rule-bar"></div>
+
+        <div class="services-grid">
+            <div class="service-item">
+                <div class="service-circle" aria-hidden="true"><span>01</span></div>
+                <div class="service-text">
+                    <h3>Full Body & Couples</h3>
+                    <p>Complete outfits, dynamic stances, or two-character compositions.</p>
+                </div>
+            </div>
+
+            <div class="service-item">
+                <div class="service-circle" aria-hidden="true"><span>02</span></div>
+                <div class="service-text">
+                    <h3>Busts & Portraits</h3>
+                    <p>Close-up character art focused on expressions, faces, and details.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="services-divider-band">
+            <div class="thin-line"></div>
+            <div class="hollow-bar"></div>
+            <div class="thin-line"></div>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-item">
+                <div class="service-circle" aria-hidden="true"><span>03</span></div>
+                <div class="service-text">
+                    <h3>Sketch Commissions</h3>
+                    <p>Fast, budget-friendly rough or clean sketches for quick concepts.</p>
+                </div>
+            </div>
+
+            <div class="service-item">
+                <div class="service-circle" aria-hidden="true"><span>04</span></div>
+                <div class="service-text">
+                    <h3>Full Renders</h3>
+                    <p>Detailed, finished illustrations ready for icons, wallpapers, or prints.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="center-action">
+            <a class="solid-btn" href="comm.html">More Details</a>
+        </div>
+    </section>
+
+    <!-- 4. Nonstop Moving Illustration Train + Hover Description -->
+    <section id="illustration" class="illustration-section">
+        <h2 class="section-heading">ILLUSTRATION</h2>
+        <div class="single-rule-bar"></div>
+
+        <div class="train-viewport" id="trainViewport" tabindex="0" aria-label="Artwork gallery">
+            <div class="train-track" id="trainTrack">
+                <!-- Card 1 -->
+                <button type="button" class="train-card" aria-haspopup="dialog">
+                    <img src="pic1.png" alt="">
+                    <span class="art-title">Fanart</span><span class="art-desc" hidden></span>
+                </button>
+
+                <!-- Card 2 -->
+                <button type="button" class="train-card" aria-haspopup="dialog">
+                    <img src="couple.png" alt="">
+                    <span class="art-title">Couples</span><span class="art-desc" hidden></span>
+                </button>
+
+                <!-- Card 3 -->
+                <button type="button" class="train-card" aria-haspopup="dialog">
+                    <img src="guy.png" alt="">
+                    <span class="art-title">Portrait</span><span class="art-desc" hidden> </span>
+                </button>
+
+                <!-- Card 4 -->
+                <button type="button" class="train-card" aria-haspopup="dialog">
+                    <img src="guywith.png" alt="">
+                    <span class="art-title">Commission sample</span><span class="art-desc" hidden> </span>
+                </button>
+
+                  <!-- Card 5 -->
+                <button type="button" class="train-card" aria-haspopup="dialog">
+                    <img src="armygirl.png" alt="">
+                    <span class="art-title">Custom Character</span><span class="art-desc" hidden></span>
+                </button>
+
+                  <!-- Card 6 -->
+                <button type="button" class="train-card" aria-haspopup="dialog">
+                    <img src="Gurlpic.png" alt="">
+                    <span class="art-title">Commission Sample</span><span class="art-desc" hidden> </span>
+                </button>
+
+                  <!-- Card 7 -->
+                <button type="button" class="train-card" aria-haspopup="dialog">
+                    <img src="webgurl.png" alt="">
+                    <span class="art-title">Webtoon Cover</span><span class="art-desc" hidden></span>
+                </button>
+
+                  <!-- Card 8 -->
+                <button type="button" class="train-card" aria-haspopup="dialog">
+                    <img src="character.png" alt="">
+                    <span class="art-title">Character Design</span><span class="art-desc" hidden></span>
+                </button>
+
+                  <!-- Card 9 -->
+                <button type="button" class="train-card" aria-haspopup="dialog">
+                    <img src="motorguy.png" alt="">
+                    <span class="art-title">Original Character</span><span class="art-desc" hidden> </span>
+                </button>
+
+                  <!-- Card 10 -->
+                <button type="button" class="train-card" aria-haspopup="dialog">
+                    <img src="ace.png" alt="">
+                    <span class="art-title">Anatomy </span><span class="art-desc" hidden></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="train-dots" id="trainDots" role="group" aria-label="Artwork navigation"></div>
+        <div class="illustration-actions">
+            <a class="solid-btn gallery-cta" href="gallery.html">See More</a>
+            <button type="button" class="gallery-motion" id="motionToggle">See More</button>
+        </div>
+
+
+    </section>
+
+    <!-- 5. Contact Section & Lavender Footer -->
+    <section id="contact" class="contact-section">
+        <div class="contact-top-banner">
+            <div class="banner-line"></div>
+            <span class="diamond-mark" aria-hidden="true">◆</span>
+            <h2 class="contact-heading">CONTACT</h2>
+            <span class="diamond-mark" aria-hidden="true">◆</span>
+            <div class="banner-line"></div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+            <div class="form-group">
+                <label for="name">Name:</label>
+                <div class="input-frame">
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address:</label>
+                <div class="input-frame">
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone:</label>
+                <div class="input-frame">
+                    <input type="tel" id="phone" name="phone" placeholder="+63 900 000 0000">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message:</label>
+                <div class="input-frame textarea-frame">
+                    <textarea id="message" name="message" rows="5" placeholder="Tell us about your project or commission idea..." required></textarea>
+                </div>
+            </div>
+
+           <form class="contact-form" id="contactForm"
+      action="https://formspree.io/f/YOUR_FORM_ID"
+      method="POST">
+            <div class="form-actions">
+                <button type="submit" class="solid-btn">Submit</button>
+            </div>
+        </form>
+
+    </section>
+    </main>
+    <footer class="saralunn-footer">
+            <span class="footer-diamond left-diamond" aria-hidden="true">◆</span>
+            <div class="social-row" aria-label="Studio contacts">
+                <span class="studio-social" role="img" aria-label="Instagram profile pending" title="Instagram profile pending" data-profile="instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
+                <span class="studio-social" role="img" aria-label="Facebook profile pending" title="Facebook profile pending" data-profile="facebook"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M14 21v-8h3l.5-4H14V7c0-1 .3-2 2-2h2V2h-3c-3 0-5 2-5 5v2H7v4h3v8" fill="currentColor" stroke="none"/></svg></span>
+                <a href="#contact" class="studio-social" aria-label="Contact Sara Lunn Studio"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 7 9-7"/></svg></a>
+            </div>
+            <p class="copyright-text">@2026    saralunn.    All    Rights    Reserved</p>
+            <div class="footer-bottom-line"></div>
+            <span class="footer-diamond right-diamond" aria-hidden="true">◆</span>
+    </footer>
+
+    <dialog id="projectModal" aria-labelledby="modalTitle">
+        <form method="dialog"><button class="modal-close" aria-label="Close artwork details">×</button></form>
+        <img id="modalImage" alt="">
+        <div class="modal-copy">
+            <h2 id="modalTitle"></h2>
+            <p id="modalText"></p>
+            <a id="modalLink" target="_blank" rel="noopener noreferrer" hidden>Visit project website</a>
+        </div>
+    </dialog>
+    <script src="script.js"></script>
+</body>
+</html>

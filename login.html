@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="login.css">
+    <title>Login</title>
+    <link rel="stylesheet" href="studiocursor.css">
+<script src="studiocursor.js" defer></script>
+
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+</head>
+<body>
+     <!-- Top Navigation Bar -->
+    <header class="site-header">
+        <div class="top-white-rule"></div>
+        <nav class="navbar" aria-label="Main navigation">
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-controls="navLeft navRight" aria-expanded="false">☰</button>
+
+            <div class="nav-inner-frame">
+                <ul class="nav-group nav-left" id="navLeft">
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="gallery.html">ILLUSTRATION</a></li>
+                </ul>
+
+                <a href="index.html" class="brand-emblem" title="SARA LUNN">
+                    <img src="sl-logo.png" alt="Sara Lunn SL Logo">
+                </a>
+
+                <ul class="nav-group nav-right" id="navRight">
+                    <li><a href="the-artists.html">ABOUT</a></li>
+                    <li><a href="index.html#services">SERVICES</a></li>
+                    <li><a href="index.html">CONTACT</a></li>
+                    <li><a href="login.html" aria-current="page">LOG IN</a></li>
+                </ul>
+            </div>
+        </nav>
+        <div class="bottom-white-rule"></div>
+    </header>
+
+    <main class="account-layout">
+    <div class="account-card">
+        <section class="email-panel" aria-labelledby="accountTitle">
+            <h1 id="accountTitle">Studio login</h1>
+
+            <form id="emailForm" method="post">
+                <label for="accountEmail">Email address</label>
+                <input id="accountEmail" type="email" autocomplete="username"
+                       placeholder="you@example.com" required>
+
+                <label for="accountPassword">Password</label>
+                <input id="accountPassword" type="password"
+                       autocomplete="current-password" required>
+
+                <button class="login-primary" id="emailSubmit" type="submit" disabled>
+                    Log in
+                </button>
+
+                <button class="login-text" id="switchMode" type="button">
+                    New here? Create an account
+                </button>
+            </form>
+
+            <div id="memberPanel" hidden>
+                <p>Signed in as <strong id="memberEmail"></strong></p>
+                <button class="login-primary" id="signOut" type="button">
+                    Log out
+                </button>
+            </div>
+
+            <p id="authStatus" role="status" aria-live="polite"></p>
+            <noscript>Enable JavaScript to sign in.</noscript>
+        </section>
+
+        <aside class="art-panel" aria-label="Studio artwork and social sign-in">
+            <div class="social-options" id="socialOptions">
+                <h2>Social sign-in</h2>
+                <button type="button" data-provider="facebook" disabled>
+                    Continue with Facebook
+                </button>
+                <button type="button" data-provider="google" disabled>
+                    Continue with Google
+                </button>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="login.js"></script>
+</body>
+</html>

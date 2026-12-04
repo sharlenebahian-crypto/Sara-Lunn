@@ -1,0 +1,159 @@
+/* Shared Ancient theme. Extra specificity allows a top-of-file import. */
+html:root[data-theme="ancient"] {
+    color-scheme: light;
+    --paper: #ddcfad;
+    --paper-light: #f3ead2;
+    --paper-shade: #c5b68c;
+    --old-ink: #302d20;
+    --dark-leather: #263022;
+    --antique-gold: #967135;
+    --page-base: var(--paper);
+    --ink: var(--old-ink);
+    --accent-ink: #42512a;
+    --edge: #776d48;
+    --nav: #31402d;
+    --footer: var(--dark-leather);
+    --panel: #f2e8d0;
+    --field: #faf4e4;
+    --tint: #ded3ad;
+    --accent-purple: #526343;
+    --accent-purple-dark: #374833;
+    --contact-lavender: var(--footer);
+    --text-dark: var(--old-ink);
+    --forest-rim-width: clamp(650px, 80vw, 1100px);
+    --forest-rim-height: clamp(35px, 4.6vw, 60px);
+}
+
+html:root[data-theme="ancient"] body {
+    min-height: 100vh;
+    isolation: isolate;
+    position: relative;
+    color: var(--ink);
+    background: linear-gradient(rgb(235 225 197 / 80%), rgb(235 225 197 / 80%)),
+                var(--paper-texture) center top / 1000px auto repeat, var(--paper);
+}
+
+html:root[data-theme="ancient"] body::before,
+html:root[data-theme="ancient"] body::after {
+    content: "";
+    display: block;
+    position: fixed;
+    inset: 0;
+    width: auto;
+    height: auto;
+    pointer-events: none;
+    transform: none;
+    animation: none;
+}
+
+html:root[data-theme="ancient"] body::before {
+    z-index: -1;
+    opacity: .64;
+    background: url("sunlit-tree.webp") right 46% / cover no-repeat;
+    mask-image: linear-gradient(95deg, #0007, #0003 35%, #0006 68%, #000);
+    -webkit-mask-image: linear-gradient(95deg, #0007, #0003 35%, #0006 68%, #000);
+}
+
+/* The leaves are strongest near the margins. Opaque navigation, dialogs
+   and the custom cursor can still sit above this decorative layer. */
+html:root[data-theme="ancient"] body::after {
+    z-index: 4;
+    opacity: .68;
+    background: url("leaves-near.png") 0 0 / 560px 620px repeat,
+                url("leaves-far.png") 117px 36px / 430px 460px repeat;
+    mask-image: linear-gradient(90deg, black, #0007 24%, #0005 52%, #0007 76%, black);
+    -webkit-mask-image: linear-gradient(90deg, black, #0007 24%, #0005 52%, #0007 76%, black);
+    animation: sara-forest-leaffall 28s linear infinite;
+}
+
+/* The two rows travel two full tiles and one full tile per loop. */
+@keyframes sara-forest-leaffall {
+    0%   { background-position: 0 0, 117px 36px; }
+    25%  { background-position: 30px 310px, 103px 151px; }
+    50%  { background-position: 9px 620px, 119px 266px; }
+    75%  { background-position: -21px 930px, 134px 381px; }
+    100% { background-position: 0 1240px, 117px 496px; }
+}
+
+html:root[data-theme="ancient"] :is(.about-section, .services-section, .illustration-section,
+    .contact-section, .artist-story, .gallery-collection, .commission-page, .account-layout) {
+    background: linear-gradient(105deg, rgb(246 238 216 / 77%), rgb(244 234 205 / 75%) 58%, rgb(232 224 193 / 55%));
+    color: var(--ink);
+}
+
+html:root[data-theme="ancient"] .navbar { background: var(--nav); }
+html:root[data-theme="ancient"] .nav-group a { color: #fff7df; }
+html:root[data-theme="ancient"] .saralunn-footer { background: var(--footer); color: #fcf2d8; }
+html:root[data-theme="ancient"] :is(.artist-copy h2, .artist-copy p, .section-heading, .contact-heading) { color: var(--ink); }
+html:root[data-theme="ancient"] :is(.artist-copy em, .artists-heading em, .artist-copy .artist-byline) { color: var(--accent-ink); }
+html:root[data-theme="ancient"] :is(.contact-form, .commission-card, dialog) { background-color: var(--panel); color: var(--ink); }
+html:root[data-theme="ancient"] .hero-showcase::after { content: none; }
+
+/* The fiber band and its mask use the same tile and stay aligned on resize. */
+html:root[data-theme="ancient"] :is(.about-section, .services-section, .illustration-section, .contact-section, .saralunn-footer) {
+    position: relative;
+    --forest-rim-color: #e8dec1;
+}
+html:root[data-theme="ancient"] .saralunn-footer { --forest-rim-color: var(--footer); }
+
+html:root[data-theme="ancient"] :is(.about-section, .services-section, .illustration-section, .contact-section, .saralunn-footer)::before,
+html:root[data-theme="ancient"] :is(.about-section, .services-section, .illustration-section, .contact-section, .saralunn-footer)::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 calc(100% - 1px);
+    width: auto;
+    height: var(--forest-rim-height);
+    pointer-events: none;
+    border: 0;
+    transform: none;
+}
+html:root[data-theme="ancient"] :is(.about-section, .services-section, .illustration-section, .contact-section, .saralunn-footer)::before {
+    z-index: 2;
+    background: var(--forest-rim-color);
+    -webkit-mask: url("tear-mask.png") left bottom / var(--forest-rim-width) 100% repeat-x;
+    mask: url("tear-mask.png") left bottom / var(--forest-rim-width) 100% repeat-x;
+}
+html:root[data-theme="ancient"] :is(.about-section, .services-section, .illustration-section, .contact-section, .saralunn-footer)::after {
+    z-index: 3;
+    background: url("tear-fibers.png") left bottom / var(--forest-rim-width) 100% repeat-x;
+    -webkit-mask: none;
+    mask: none;
+}
+
+@media (max-width: 650px) {
+    html:root[data-theme="ancient"] body::before { opacity: .48; background-position: center 55%; }
+    html:root[data-theme="ancient"] body::after { opacity: .42; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html:root[data-theme="ancient"] body::after { animation: none; }
+}
+
+/* Ancient theme — Services dividers */
+html[data-theme="ancient"] .services-section
+:is(.double-rule-bar, .thin-line, .hollow-bar) {
+    --pure-white: #526343;
+}
+/* Ancient theme — blend the Contact section into the footer */
+html:root[data-theme="ancient"] .contact-section {
+    padding-bottom: 48px;
+}
+
+html:root[data-theme="ancient"] footer.saralunn-footer {
+    --footer-green: #263022;
+    background: var(--footer-green);
+}
+
+/* Use the same green for the torn edge and the footer beneath it */
+html:root[data-theme="ancient"] footer.saralunn-footer::before {
+    height: 26px;
+    background: var(--footer-green);
+}
+
+/* Keep a subtle paper fiber along the tear */
+html:root[data-theme="ancient"] footer.saralunn-footer::after {
+    height: 26px;
+    opacity: 0.35;
+}
+html[data-theme="ancient"] [data-gallery-ink] {
+    color: #fff !important;
+}

@@ -1,0 +1,65 @@
+/* Import once through theme.css. The scroll grows with the existing biographies. */
+html:root[data-theme="ancient"] main.artist-story {
+    --roll-height: clamp(48px, 7vw, 86px);
+    --side-edge: clamp(14px, 3.8vw, 48px);
+    box-sizing: border-box;
+    position: relative;
+    isolation: isolate;
+    display: block;
+    width: min(1160px, calc(100% - 24px));
+    margin-inline: auto;
+    padding: calc(var(--roll-height) + clamp(12px, 2vw, 24px))
+             calc(var(--side-edge) + clamp(10px, 2.2vw, 28px));
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+/* Slice above/below the writing surface so extra content lengthens the sheet
+   without stretching the rolled ends vertically. */
+html:root[data-theme="ancient"] main.artist-story::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    box-sizing: border-box;
+    border: solid transparent;
+    border-width: var(--roll-height) var(--side-edge);
+    border-image-source: url("./parchment.webp");
+    border-image-slice: 174 65 146 fill;
+    border-image-repeat: stretch;
+    filter: drop-shadow(0 5px 7px rgb(55 36 19 / 24%));
+}
+
+html:root[data-theme="ancient"] main.artist-story .artists-heading,
+html:root[data-theme="ancient"] main.artist-story .artist-profile + .artist-profile {
+    border-color: rgb(108 76 42 / 45%);
+}
+
+/* Compatibility for the earlier markup with two nested artist-story wrappers. */
+html:root[data-theme="ancient"] main.artist-story main.artist-story {
+    position: static;
+    isolation: auto;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
+html:root[data-theme="ancient"] main.artist-story main.artist-story::before {
+    content: none;
+}
+@media (max-width: 700px) {
+    html:root[data-theme="ancient"] main.artist-story .artist-profile {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "copy" "portrait";
+        gap: 24px;
+        padding-block: 32px;
+    }
+    html:root[data-theme="ancient"] main.artist-story .artist-copy { grid-area: copy; min-width: 0; }
+    html:root[data-theme="ancient"] main.artist-story .artist-portrait {
+        grid-area: portrait;
+        width: min(88%, 320px);
+        justify-self: center;
+    }
+}

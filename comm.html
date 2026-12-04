@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Commission</title>
+    <link rel="stylesheet" href="comm.css">
+    <link rel="stylesheet" href="studiocursor.css">
+    <script src="studiocursor.js" defer></script>
+
+    <link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+</head>
+<body>
+     <!-- Top Navigation Bar -->
+    <header class="site-header">
+        <div class="top-white-rule"></div>
+        <nav class="navbar" aria-label="Main navigation">
+            <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation" aria-controls="navLeft navRight" aria-expanded="false">☰</button>
+
+            <div class="nav-inner-frame">
+                <ul class="nav-group nav-left" id="navLeft">
+                    <li><a href="index.html">HOME</a></li>
+                    <li><a href="gallery.html">ILLUSTRATION</a></li>
+                </ul>
+
+                <a href="index.html" class="brand-emblem" title="SARA LUNN">
+                    <img src="sl-logo.png" alt="Sara Lunn SL Logo">
+                </a>
+
+                <ul class="nav-group nav-right" id="navRight">
+                    <li><a href="the-artists.html">ABOUT</a></li>
+                    <li><a href="index.html#services">SERVICES</a></li>
+                    <li><a href="index.html">CONTACT</a></li>
+                    <li><a href="login.html">LOG OUT</a></li>
+                </ul>
+            </div>
+        </nav>
+        <div class="bottom-white-rule"></div>
+    </header>
+<main class="commission-page">
+    <h1>Commission Services</h1>
+
+    <div class="commission-search">
+        <label for="serviceSearch">Find a commission</label>
+        <input
+            type="search"
+            id="serviceSearch"
+            placeholder="Search sketch, full body, bust, or couple…"
+            aria-controls="serviceResults"
+        >
+
+        <div class="commission-options" role="group" aria-label="Commission types">
+            <button type="button" aria-pressed="false">Sketch</button>
+            <button type="button" aria-pressed="false">Full Body</button>
+            <button type="button" aria-pressed="false">Bust</button>
+            <button type="button" aria-pressed="false">Couple</button>
+        </div>
+    </div>
+
+    <p id="serviceStatus" role="status"></p>
+    <div id="serviceResults"></div>
+
+    <template id="serviceTemplate">
+        <article class="commission-card">
+            <div class="commission-samples"></div>
+
+            <div class="commission-details">
+                <div class="commission-title">
+                    <h2></h2>
+                    <strong class="commission-price"></strong>
+                </div>
+
+                <div class="commission-facts">
+                    <span class="commission-slots"></span>
+                    <span class="commission-time"></span>
+                </div>
+
+                <h3>Additional information</h3>
+                <p class="commission-description"></p>
+                <button type="button" class="request-button" aria-haspopup="dialog"> Commission Request</button>
+            </div>
+        </article>
+    </template>
+    <dialog id="requestDialog" aria-labelledby="requestTitle">
+    <form
+        id="requestForm"
+        action="https://formspree.io/f/mjywpjbd"
+        method="POST"
+    >
+        <h2 id="requestTitle">Commission request</h2>
+
+        <div class="request-summary">
+            <label>
+                Selected service
+                <input name="service" id="requestService" readonly>
+            </label>
+
+            <label>
+                Estimated price
+                <input name="estimated_price" id="requestPrice" readonly>
+            </label>
+        </div>
+
+        <label>
+            Name or nickname
+            <input name="client_name" autocomplete="nickname" required>
+        </label>
+
+        <label>
+            Your email
+            <input type="email" name="email" autocomplete="email" required>
+        </label>
+
+        <label>
+            Describe your commission
+            <textarea
+                name="description"
+                rows="4"
+                placeholder="Who should I draw? Tell me about the pose, outfit, and mood."
+                required
+            ></textarea>
+        </label>
+
+        <label>
+            Reference image link (optional)
+            <input type="url" name="reference_link" placeholder="https://…">
+        </label>
+
+        <label class="request-check">
+            <input type="checkbox" name="commercial_use" value="Yes">
+            I plan to use this artwork commercially.
+        </label>
+
+        <p class="request-note">
+            We’ll reply by email to confirm the price and delivery date.
+        </p>
+
+        <div class="request-actions">
+            <button type="button" id="closeRequest">Back</button>
+            <button type="submit" class="request-button">Send request</button>
+        </div>
+    </form>
+</dialog>
+</main>
+
+<script src="comm.js" defer></script>
+</body>
+</html>
